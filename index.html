@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>iPad Detector</title>
+
+<style>
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    transition: .3s;
+}
+
+#info {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    background: rgba(0,0,0,.3);
+    padding: 30px;
+    border-radius: 12px;
+}
+</style>
+</head>
+<body>
+
+<div id="info"></div>
+
+<script>
+function detectDevice() {
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+
+    let name = 'Unknown Device';
+    let color = '#3498db';
+
+    // iPad Mini
+    if (
+        (w === 768 && h === 1024) ||
+        (w === 1024 && h === 768)
+    ) {
+        name = 'iPad Mini';
+        color = '#9b59b6';
+    }
+
+    // iPad Air
+    else if (
+        (w === 820 && h === 1180) ||
+        (w === 1180 && h === 820)
+    ) {
+        name = 'iPad Air';
+        color = '#2ecc71';
+    }
+
+    // iPad Pro 11
+    else if (
+        (w === 834 && h === 1194) ||
+        (w === 1194 && h === 834)
+    ) {
+        name = 'iPad Pro 11';
+        color = '#e74c3c';
+    }
+
+    // iPad Pro 12.9
+    else if (
+        (w === 1024 && h === 1366) ||
+        (w === 1366 && h === 1024)
+    ) {
+        name = 'iPad Pro 12.9';
+        color = '#f39c12';
+    }
+
+    document.body.style.background = color;
+
+    document.getElementById('info').innerHTML = `
+        ${name}<br><br>
+        ${w} × ${h}
+    `;
+}
+
+detectDevice();
+window.addEventListener('resize', detectDevice);
+</script>
+
+</body>
+</html>
